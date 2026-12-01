@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Language Translation Tool</h1>
+        <p>Translate text from one language to another.</p>
+
+        <label for="sourceLanguage">Translate From:</label>
+        <select id="sourceLanguage">
+            {% for code, name in languages.items() %}
+            <option value="{{ code }}">{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="targetLanguage">Translate To:</label>
+        <select id="targetLanguage">
+            {% for code, name in languages.items() %}
+            <option value="{{ code }}">{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <button id="swapBtn" type="button" class="secondary-button">
+            &#8646; Swap Languages
+        </button>
+
+        <label for="inputText">Enter Your Text:</label>
+        <textarea
+            id="inputText"
+            maxlength="{{ max_length }}"
+            placeholder="Enter text here..."
+        ></textarea>
+        <div class="input-meta">
+            <span id="charCount">0 / {{ max_length }}</span>
+        </div>
+
+        <button id="translateBtn" type="button">
+            <span id="spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="translateBtnLabel">Translate</span>
+        </button>
+
+        <div
+            id="errorMessage"
+            class="error-message hidden"
+            role="alert"
+            aria-live="assertive"
+        ></div>
+
+        <div class="output-header">
+            <span class="output-label">Translation:</span>
+            <button
+                id="copyBtn"
+                type="button"
+                class="copy-button hidden"
+                aria-label="Copy translation to clipboard"
+            >
+                Copy
+            </button>
+        </div>
+
+        <div id="outputText" aria-live="polite"></div>
+
+        <p class="provider-note">Translations are powered by Google Translate.</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

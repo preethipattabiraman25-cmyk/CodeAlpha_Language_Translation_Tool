@@ -1,0 +1,174 @@
+body{
+    font-family:Arial,sans-serif;
+    background-color:#eaf2f8;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:450px;
+    max-width:calc(100% - 40px);
+    margin:60px auto;
+    padding:25px;
+    background-color:white;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    box-sizing:border-box;
+}
+
+h1{
+    text-align:center;
+    color:#1a5276;
+}
+
+p{
+    text-align:center;
+    color:#555;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border-radius:6px;
+    box-sizing:border-box;
+    font-size:15px;
+    border:1px solid #bdc3c7;
+}
+
+textarea{
+    height:120px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background-color:#2874a6;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:#1a5276;
+}
+
+button:disabled{
+    background-color:#7f8c8d;
+    cursor:not-allowed;
+}
+
+.secondary-button{
+    margin-top:10px;
+    padding:8px;
+    background-color:#eaf2f8;
+    color:#1a5276;
+    border:1px solid #aed6f1;
+    font-size:14px;
+}
+
+.secondary-button:hover{
+    background-color:#d6eaf8;
+}
+
+.input-meta{
+    margin-top:4px;
+    text-align:right;
+    font-size:12px;
+    color:#777;
+}
+
+#charCount.limit{
+    color:#c0392b;
+    font-weight:bold;
+}
+
+.spinner{
+    display:inline-block;
+    width:14px;
+    height:14px;
+    margin-right:8px;
+    vertical-align:-2px;
+    border:2px solid rgba(255,255,255,0.45);
+    border-top-color:white;
+    border-radius:50%;
+    animation:spin 0.8s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.hidden{
+    display:none !important;
+}
+
+.error-message{
+    margin-top:15px;
+    padding:12px;
+    background-color:#fdecea;
+    color:#922b21;
+    border:1px solid #f5b7b1;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.output-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+}
+
+.output-label{
+    font-weight:bold;
+}
+
+.copy-button{
+    width:auto;
+    margin-top:0;
+    padding:6px 14px;
+    font-size:13px;
+    background-color:#1a5276;
+}
+
+#outputText{
+    min-height:45px;
+    padding:12px;
+    margin-top:10px;
+    background-color:#f2f4f4;
+    border-radius:6px;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    color:#1a5276;
+}
+
+#outputText:empty::before{
+    content:"Translation will appear here.";
+    color:#999;
+}
+
+#outputText.success{
+    background-color:#eafaf1;
+    border:1px solid #a9dfbf;
+}
+
+.provider-note{
+    margin-top:15px;
+    margin-bottom:0;
+    font-size:12px;
+    color:#888;
+}
